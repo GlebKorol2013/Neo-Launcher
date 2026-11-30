@@ -1,0 +1,36 @@
+appId: com.neo.launcher
+productName: Neo Launcher
+directories:
+  output: release
+  buildResources: build
+files:
+  - electron/**/*
+  - dist/**/*
+  - build/icon.png
+  - package.json
+  # интерфейс уже собран в dist, эти пакеты в приложение не нужны
+  - "!node_modules/three/**"
+  - "!node_modules/react/**"
+  - "!node_modules/react-dom/**"
+  - "!node_modules/lucide-react/**"
+  - "!node_modules/clsx/**"
+  - "!node_modules/tailwind-merge/**"
+win:
+  icon: build/icon.png
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+linux:
+  icon: build/icon.png
+  category: Game
+  target:
+    - AppImage
+    - deb
+mac:
+  icon: build/icon.png
+  category: public.app-category.games
+  target:
+    - dmg
