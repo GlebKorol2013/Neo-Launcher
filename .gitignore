@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+.gradle/
+build/
+*.exe
+*.log
+.env
+.DS_Store

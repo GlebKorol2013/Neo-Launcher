@@ -1,0 +1,39 @@
+directories:
+  output: release
+  buildResources: build
+appId: com.neo.launcher
+productName: Neo Launcher
+files:
+  - filter:
+      - electron/**/*
+      - dist/**/*
+      - build/icon.png
+      - package.json
+      - '!node_modules/three/**'
+      - '!node_modules/react/**'
+      - '!node_modules/react-dom/**'
+      - '!node_modules/lucide-react/**'
+      - '!node_modules/clsx/**'
+      - '!node_modules/tailwind-merge/**'
+win:
+  icon: build/icon.png
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  include: build/installer.nsh
+linux:
+  icon: build/icon.png
+  category: Game
+  target:
+    - AppImage
+    - deb
+mac:
+  icon: build/icon.png
+  category: public.app-category.games
+  target:
+    - dmg
+electronVersion: 41.7.1
